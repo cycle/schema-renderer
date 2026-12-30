@@ -32,6 +32,37 @@ final class MermaidRendererTest
             SCHEMA);
     }
 
+    public function relationPointsAtEntityWhoseRoleIsGlobalClass(): void
+    {
+        $schema = $this->userWithRelations([
+            'items' => [
+                Relation::TYPE => Relation::HAS_ONE,
+                Relation::TARGET => \ArrayObject::class,
+                Relation::SCHEMA => [],
+            ],
+        ]);
+        $schema[\ArrayObject::class] = [
+            SchemaInterface::ROLE => \ArrayObject::class,
+            SchemaInterface::COLUMNS => ['id' => 'id'],
+            SchemaInterface::TYPECAST => ['id' => 'int'],
+        ];
+
+        Assert::same((new MermaidRenderer())->render($schema), <<<SCHEMA
+
+            classDiagram
+            class user {
+                int id
+                items(HO: ArrayObject)
+            }
+            user --> ArrayObject : items
+            class ArrayObject {
+                int id
+            }
+
+
+            SCHEMA);
+    }
+
     public function unknownRelationTypeFails(): void
     {
         $schema = $this->userWithRelations([

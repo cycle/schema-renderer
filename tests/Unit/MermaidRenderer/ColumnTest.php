@@ -56,6 +56,17 @@ final class ColumnTest
         Assert::same((string) $column, 'PostImage::class foo');
     }
 
+    public function testTypecastGlobalClass(): void
+    {
+        $classString = new Column(\DateTimeImmutable::class, 'foo');
+        $object = new Column(new \ArrayObject(), 'foo');
+        $callable = new Column([\DateTimeImmutable::class, 'createFromFormat'], 'foo');
+
+        Assert::same((string) $classString, 'DateTimeImmutable::class foo');
+        Assert::same((string) $object, 'ArrayObject::class foo');
+        Assert::same((string) $callable, "[DateTimeImmutable::class, 'createFromFormat'] foo");
+    }
+
     public function testTypecastEntities(): void
     {
         $column = new Column("string 'quote'", 'foo');

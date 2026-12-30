@@ -73,10 +73,6 @@ final class MermaidRenderer implements SchemaRenderer
 
                 $target = $roleAliasCollection->getAlias($relation[SchemaRelation::TARGET]);
 
-                if (\class_exists($target)) {
-                    $target = \lcfirst($this->getClassShortName($target));
-                }
-
                 $isNullable = $relation[SchemaRelation::SCHEMA][SchemaRelation::NULLABLE] ?? false;
 
                 switch ($relation[SchemaRelation::TYPE]) {
